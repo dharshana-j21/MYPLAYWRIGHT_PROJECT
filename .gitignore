@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+.env
+data/
+logs/
+reports/
+uploads/
+playwright-report/
+test-results/
+*.log
+generated-tests/

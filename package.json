@@ -1,0 +1,52 @@
+{
+  "name": "ai-playwright-automation",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI-powered, generic web application test automation platform built on Playwright",
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "workspaces": [
+    "shared",
+    "automation-engine",
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "build": "npm run build -w @aipa/shared && npm run build -w @aipa/engine && npm run build -w @aipa/backend && npm run build -w @aipa/frontend",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "dev:backend": "npm run dev -w @aipa/backend",
+    "dev:frontend": "npm run dev -w @aipa/frontend",
+    "start": "npm run start -w @aipa/backend",
+    "db:migrate": "npm run db:migrate -w @aipa/backend",
+    "db:seed": "npm run db:seed -w @aipa/backend",
+    "test:consumers": "node scripts/verify-consumers.mjs",
+    "secrets:generate": "node scripts/generate-secrets.mjs",
+    "verify": "npm run build && npm run lint && npm run format:check && npm test && npm run test:consumers",
+    "run-tests": "node automation-engine/dist/cli/run-tests.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.19.2",
+    "@vitest/coverage-v8": "^5.1.0",
+    "eslint": "^10.14.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.14.0",
+    "prettier": "^3.9.10",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.72.1",
+    "vitest": "^5.1.0"
+  },
+  "allowScripts": {
+    "better-sqlite3@13.0.3": true,
+    "esbuild@0.28.2": true
+  }
+}

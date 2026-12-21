@@ -1,0 +1,9 @@
+**/dist
+**/coverage
+node_modules
+data
+logs
+reports
+uploads
+package-lock.json
+docs/*.md
